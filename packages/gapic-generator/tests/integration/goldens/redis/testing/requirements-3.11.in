@@ -10,3 +10,5 @@ protobuf
 cryptography
 # pytest-asyncio is needed for tests otherwise async tests are skipped
 pytest-asyncio
+aiohttp
+requests

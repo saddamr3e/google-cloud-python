@@ -1,3 +1,4 @@
+{% set rest_async_io_enabled = api.all_library_settings[api.naming.proto_package].python_settings.experimental_features.rest_async_io_enabled %}
 {% from '_pypi_packages.j2' import pypi_packages %}
 # This requirements file is used to check that lower bounds
 # are correct in setup.py
@@ -6,7 +7,13 @@
 # For example, if setup.py has "google-cloud-foo >= 1.14.0, < 2.0.0",
 # then this file should have google-cloud-foo==1.14.0
 google-api-core==2.24.2
+{% if rest_async_io_enabled %}
+google-auth==2.35.0
+aiohttp==3.8.0
+requests==2.20.0
+{% else %}
 google-auth==2.14.1
+{% endif %}
 grpcio==1.59.0
 proto-plus==1.26.1
 protobuf==6.33.5

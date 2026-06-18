@@ -260,7 +260,6 @@ def main() -> None:
 
     runtimes: List[Tuple[str, str, Dict[str, str], str, str]] = [
         ("requirements-3.10.txt.j2", "Python 3.10", base_pins_lower, "lower_bound", "3.10"),
-        ("requirements-3.10-async-rest.txt.j2", "Python 3.10", base_pins_async, "lower_bound", "3.10"),
         ("requirements-3.11.txt.j2", "Python 3.11", base_pins_latest, "latest", "3.11"),
         ("requirements-3.12.txt.j2", "Python 3.12", base_pins_latest, "latest", "3.12"),
         ("requirements-3.13.txt.j2", "Python 3.13", base_pins_latest, "latest", "3.13"),
