@@ -10,3 +10,5 @@ google-auth==2.35.0
 grpcio==1.59.0
 proto-plus==1.26.1
 protobuf==6.33.5
+# pytest-asyncio is needed for tests otherwise async tests are skipped
+pytest-asyncio
