@@ -10,3 +10,5 @@ google-auth>=2
 grpcio>=1
 proto-plus>=1
 protobuf>=7
+# pytest-asyncio is needed for tests otherwise async tests are skipped
+pytest-asyncio>1
