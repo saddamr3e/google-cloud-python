@@ -150,7 +150,11 @@ class FragTester:
                 requirements_path = str(
                     f"{tmp_dir}/testing/requirements-{self.session.python}.txt"
                 )
-                self.session.install(tmp_dir, "-e", ".", "-qqq", "-r", requirements_path)
+                self.session.install(
+                    "-r",
+                    requirements_path,
+                )
+                self.session.install(tmp_dir, "-e", ".", "--no-deps")
 
             # Run the fragment's generated unit tests.
             # Don't bother parallelizing them: we already parallelize
@@ -359,7 +363,6 @@ def showcase_library(
             requirements_path = str(
                 f"{tmp_dir}/testing/requirements-{session.python}.txt"
             )
-            extras = ""
             if rest_async_io_enabled:
                 async_rest_requirements_path = str(
                     f"{tmp_dir}/testing/requirements-{session.python}-async-rest.txt"
@@ -371,9 +374,12 @@ def showcase_library(
                     session.log(
                         f"{async_rest_requirements_path} not found. Using base requirements file"
                     )
-                extras = "[async_rest]"
 
-            session.install("-e", f"{tmp_dir}{extras}", "-r", requirements_path)
+            session.install(
+                "-r",
+                requirements_path,
+            )
+            session.install(tmp_dir, "--no-deps")
         else:
             # The ads templates do not have requirements files.
             # See https://github.com/googleapis/gapic-generator-python/issues/1788
