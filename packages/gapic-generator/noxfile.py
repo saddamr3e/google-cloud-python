@@ -72,7 +72,11 @@ def unit(session):
         "grpcio-status",
         "proto-plus",
     )
-    session.install("-e", ".")
+    session.install(
+        "-r",
+        "requirements.txt",
+    )
+    session.install("-e", ".", "--no-deps")
     session.run(
         "py.test",
         *(
@@ -184,7 +188,14 @@ def fragment(session, use_ads_templates=False):
         "pytest-asyncio",
         "grpcio-tools",
     )
-    session.install("-e", ".")
+    requirements_path = str(
+        f"testing/requirements-{session.python}.txt"
+    )
+    session.install(
+        "-r",
+        requirements_path,
+    )
+    session.install("-e", ".", "--no-deps")
 
     # The specific failure is `Plugin output is unparseable`
     if session.python == "3.10":
@@ -248,7 +259,11 @@ def showcase_library(
     session.log("-" * 70)
 
     # Install gapic-generator-python
-    session.install("-e", ".")
+    session.install(
+        "-r",
+        "requirements.txt",
+    )
+    session.install("-e", ".", "--no-deps")
 
     # Install grpcio-tools for protoc
     session.install("grpcio-tools")
@@ -363,18 +378,6 @@ def showcase_library(
             requirements_path = str(
                 f"{tmp_dir}/testing/requirements-{session.python}.txt"
             )
-            if rest_async_io_enabled:
-                async_rest_requirements_path = str(
-                    f"{tmp_dir}/testing/requirements-{session.python}-async-rest.txt"
-                )
-                if os.path.exists(async_rest_requirements_path):
-                    # use async-rest requirements if available
-                    requirements_path = async_rest_requirements_path
-                else:
-                    session.log(
-                        f"{async_rest_requirements_path} not found. Using base requirements file"
-                    )
-
             session.install(
                 "-r",
                 requirements_path,
