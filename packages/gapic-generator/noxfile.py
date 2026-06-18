@@ -141,16 +141,16 @@ class FragTester:
             if self.use_ads_templates:
                 self.session.install(tmp_dir, "-e", ".", "-qqq")
             else:
-                # Use the constraints file for the specific python runtime version.
+                # Use the requirements file for the specific python runtime version.
                 # We do this to make sure that we're testing against the lowest
                 # supported version of a dependency.
                 # This is needed to recreate the issue reported in
                 # https://github.com/googleapis/gapic-generator-python/issues/1748
-                # The ads templates do not have constraints files.
-                constraints_path = str(
-                    f"{tmp_dir}/testing/constraints-{self.session.python}.txt"
+                # The ads templates do not have requirements files.
+                requirements_path = str(
+                    f"{tmp_dir}/testing/requirements-{self.session.python}.txt"
                 )
-                self.session.install(tmp_dir, "-e", ".", "-qqq", "-r", constraints_path)
+                self.session.install(tmp_dir, "-e", ".", "-qqq", "-r", requirements_path)
 
             # Run the fragment's generated unit tests.
             # Don't bother parallelizing them: we already parallelize
@@ -351,33 +351,33 @@ def showcase_library(
 
         # Install the generated showcase library.
         if templates == "DEFAULT":
-            # Use the constraints file for the specific python runtime version.
+            # Use the requirements file for the specific python runtime version.
             # We do this to make sure that we're testing against the lowest
             # supported version of a dependency.
             # This is needed to recreate the issue reported in
             # https://github.com/googleapis/google-cloud-python/issues/12254
-            constraints_path = str(
-                f"{tmp_dir}/testing/constraints-{session.python}.txt"
+            requirements_path = str(
+                f"{tmp_dir}/testing/requirements-{session.python}.txt"
             )
             extras = ""
             if rest_async_io_enabled:
-                async_rest_constraints_path = str(
-                    f"{tmp_dir}/testing/constraints-{session.python}-async-rest.txt"
+                async_rest_requirements_path = str(
+                    f"{tmp_dir}/testing/requirements-{session.python}-async-rest.txt"
                 )
-                if os.path.exists(async_rest_constraints_path):
-                    # use async-rest constraints if available
-                    constraints_path = async_rest_constraints_path
+                if os.path.exists(async_rest_requirements_path):
+                    # use async-rest requirements if available
+                    requirements_path = async_rest_requirements_path
                 else:
                     session.log(
-                        f"{async_rest_constraints_path} not found. Using base constraints file"
+                        f"{async_rest_requirements_path} not found. Using base requirements file"
                     )
                 extras = "[async_rest]"
 
-            session.install("-e", f"{tmp_dir}{extras}", "-r", constraints_path)
+            session.install("-e", f"{tmp_dir}{extras}", "-r", requirements_path)
         else:
-            # The ads templates do not have constraints files.
+            # The ads templates do not have requirements files.
             # See https://github.com/googleapis/gapic-generator-python/issues/1788
-            # Install the library without a constraints file.
+            # Install the library without a requirements file.
             session.install("-e", tmp_dir)
 
         yield tmp_dir

@@ -1,4 +1,4 @@
-# This constraints file is used to check that lower bounds
+# This requirements file is used to check that lower bounds
 # are correct in setup.py
 # List all library dependencies and extras in this file,
 # pinning their versions to their lower bounds.

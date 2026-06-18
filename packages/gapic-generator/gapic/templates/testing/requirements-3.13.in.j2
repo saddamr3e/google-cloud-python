@@ -1,5 +1,5 @@
 {% from '_pypi_packages.j2' import pypi_packages %}
-# We use the constraints file for the latest Python version
+# We use the requirements file for the latest Python version
 # (currently this file) to check that the latest
 # major versions of dependencies are supported in setup.py.
 # List all library dependencies and extras in this file.
@@ -12,7 +12,7 @@ grpcio>=1
 proto-plus>=1
 protobuf>=7
 {% for package_tuple, package_info in pypi_packages.items() %}
-{# Quick check to make sure `package_info.package_name` is not the package being generated so we don't circularly include this package in its own constraints file. #}
+{# Quick check to make sure `package_info.package_name` is not the package being generated so we don't circularly include this package in its own requirements file. #}
 {% if api.naming.warehouse_package_name != package_info.package_name %}
 {% if api.requires_package(package_tuple) %}
 {{ package_info.package_name }}>={{ (package_info.upper_bound.split(".")[0] | int) - 1 }}
